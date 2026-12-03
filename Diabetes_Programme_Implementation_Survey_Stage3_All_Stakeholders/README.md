@@ -73,3 +73,21 @@ pip install -r requirements.txt
 export ADMIN_PASSWORD='set-a-strong-local-password'
 uvicorn app.main:app --reload
 ```
+
+
+## Hospital registry safeguards
+
+- Hospital names are checked together with district and state, ignoring letter case and extra surrounding spaces.
+- Duplicate hospital records are blocked in both researcher-added and respondent-requested registration.
+- The Add button is disabled while a request is being processed, and the server/database enforce duplicate protection independently.
+- Researchers can remove a hospital from the active registry using the Delete button. This is a soft delete: existing survey responses are retained and continue to appear in the response history.
+- Existing duplicate hospital rows from earlier versions are consolidated at startup; their response records are reassigned to the oldest matching hospital record.
+
+## Researcher response management
+
+The password-protected `/admin` dashboard supports:
+- Downloading submitted responses as UTF-8 CSV (Excel-compatible), with optional stakeholder and hospital filters.
+- Permanently deleting an individual response.
+- Permanently deleting all responses after typing `DELETE ALL` in the confirmation prompt.
+
+Export and securely back up the dataset before deleting responses. Response deletion cannot be undone. Deleting a hospital only removes it from the active hospital registry; it does not delete its responses.

@@ -1,4 +1,4 @@
-import os, io, json, sqlite3, secrets
+import os, io, csv, json, sqlite3, secrets
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.responses import HTMLResponse, StreamingResponse
@@ -76,6 +76,27 @@ def init():
             execute(c, "ALTER TABLE responses ADD COLUMN programme_codes TEXT NOT NULL DEFAULT '[]'")
         if "other_programme" not in cols:
             execute(c, "ALTER TABLE responses ADD COLUMN other_programme TEXT NOT NULL DEFAULT ''")
+        # Consolidate duplicate hospitals from earlier repeated clicks.
+        # Preserve the oldest ID and reassign any submitted responses to it.
+        hospital_rows = execute(c, "SELECT id,name,district,state,status FROM hospitals ORDER BY id").fetchall()
+        grouped = {}
+        for row in hospital_rows:
+            key = tuple(str(row[k] or "").strip().casefold() for k in ("name", "district", "state"))
+            grouped.setdefault(key, []).append(dict(row))
+        for duplicates in grouped.values():
+            if len(duplicates) < 2:
+                continue
+            keep_id = duplicates[0]["id"]
+            if any(row["status"] == "approved" for row in duplicates):
+                execute(c, "UPDATE hospitals SET status='approved' WHERE id=?", (keep_id,))
+            for duplicate in duplicates[1:]:
+                execute(c, "UPDATE responses SET hospital_id=? WHERE hospital_id=?", (keep_id, duplicate["id"]))
+                execute(c, "DELETE FROM hospitals WHERE id=?", (duplicate["id"],))
+
+        # Enforce uniqueness in the database, including simultaneous requests.
+        execute(c, """CREATE UNIQUE INDEX IF NOT EXISTS uq_hospitals_name_district_state
+            ON hospitals(lower(trim(name)), lower(trim(district)), lower(trim(state)))""")
+
         for item in programme_config["programmes"]:
             execute(c, """INSERT INTO programmes(code,name,level,state_code,status,description)
                 VALUES(?,?,?,?,?,?) ON CONFLICT(code) DO UPDATE SET
@@ -114,7 +135,18 @@ def register(p: dict):
     vals = [str(p.get(k,"")).strip() for k in ("name","district","state")]
     if not all(vals): raise HTTPException(400,"Hospital name, district and state are required.")
     with connect() as c:
-        cur=execute(c, "INSERT INTO hospitals(name,district,state,status,submitted_by) VALUES(?,?,?,'pending','respondent') RETURNING id", vals)
+        existing = execute(c, """SELECT id FROM hospitals
+            WHERE lower(trim(name))=lower(trim(?))
+              AND lower(trim(district))=lower(trim(?))
+              AND lower(trim(state))=lower(trim(?))""", vals).fetchone()
+        if existing:
+            raise HTTPException(409, "This hospital is already registered in the same district and state.")
+        try:
+            cur=execute(c, "INSERT INTO hospitals(name,district,state,status,submitted_by) VALUES(?,?,?,'pending','respondent') RETURNING id", vals)
+        except Exception as exc:
+            if "unique" in str(exc).lower():
+                raise HTTPException(409, "This hospital is already registered in the same district and state.")
+            raise
         return {"ok":True,"hospital_id":cur.fetchone()["id"]}
 
 @app.post("/api/submit")
@@ -170,8 +202,8 @@ def admin_page(_:str=Depends(admin)):
 @app.get("/api/admin/summary")
 def summary(_:str=Depends(admin)):
     with connect() as c:
-        hs=[dict(x) for x in execute(c, "SELECT * FROM hospitals ORDER BY created_at DESC")]
-        rs=[dict(x) for x in execute(c, """SELECT r.id,h.name hospital,r.stakeholder,r.survey_mode,r.language,
+        hs=[dict(x) for x in execute(c, "SELECT * FROM hospitals WHERE status <> 'deleted' ORDER BY created_at DESC")]
+        rs=[dict(x) for x in execute(c, """SELECT r.id,r.hospital_id,h.name hospital,r.stakeholder,r.survey_mode,r.language,
         r.programme_codes,r.other_programme,r.created_at,r.answers_json
         FROM responses r JOIN hospitals h ON h.id=r.hospital_id ORDER BY r.created_at DESC""")]
         ps=[dict(x) for x in execute(c, "SELECT * FROM programmes ORDER BY level,name")]
@@ -190,8 +222,67 @@ def add_hospital(p:dict,_:str=Depends(admin)):
     vals=[str(p.get(k,"")).strip() for k in ("name","district","state")]
     if not all(vals): raise HTTPException(400,"Complete all fields.")
     with connect() as c:
-        cur=execute(c, "INSERT INTO hospitals(name,district,state,status,submitted_by) VALUES(?,?,?,'approved','researcher') RETURNING id",vals)
+        existing = execute(c, """SELECT id FROM hospitals
+            WHERE lower(trim(name))=lower(trim(?))
+              AND lower(trim(district))=lower(trim(?))
+              AND lower(trim(state))=lower(trim(?))
+              AND status <> 'deleted'""", vals).fetchone()
+        if existing:
+            raise HTTPException(409, "This hospital is already registered in the same district and state.")
+        try:
+            cur=execute(c, "INSERT INTO hospitals(name,district,state,status,submitted_by) VALUES(?,?,?,'approved','researcher') RETURNING id",vals)
+        except Exception as exc:
+            if "unique" in str(exc).lower():
+                raise HTTPException(409, "This hospital is already registered in the same district and state.")
+            raise
         return {"ok":True,"hospital_id":cur.fetchone()["id"]}
+
+@app.delete("/api/admin/hospital/{hid}")
+def delete_hospital(hid:int,_:str=Depends(admin)):
+    with connect() as c:
+        cur = execute(c, "UPDATE hospitals SET status='deleted' WHERE id=? AND status <> 'deleted'", (hid,))
+        if not cur.rowcount:
+            raise HTTPException(404, "Hospital not found or already deleted.")
+    return {"ok":True,"message":"Hospital removed from the registry. Existing survey responses have been retained."}
+
+@app.get("/api/admin/responses.csv")
+def export_responses(stakeholder:str|None=None, hospital_id:int|None=None, _ :str=Depends(admin)):
+    sql = """SELECT r.id, h.name AS hospital, h.district, h.state, r.stakeholder,
+        r.survey_mode, r.language, r.consent, r.programme_codes, r.other_programme,
+        r.created_at, r.answers_json
+        FROM responses r JOIN hospitals h ON h.id=r.hospital_id WHERE 1=1"""
+    params=[]
+    if stakeholder:
+        sql += " AND r.stakeholder=?"
+        params.append(stakeholder)
+    if hospital_id is not None:
+        sql += " AND r.hospital_id=?"
+        params.append(hospital_id)
+    sql += " ORDER BY r.created_at DESC, r.id DESC"
+    with connect() as c:
+        rows=execute(c, sql, params).fetchall()
+    output=io.StringIO(newline="")
+    writer=csv.writer(output)
+    writer.writerow(["Response ID","Hospital","District","State","Stakeholder","Survey mode","Language","Consent","Programme codes","Other programme","Submitted at","Answers (JSON)"])
+    for row in rows:
+        writer.writerow([row[k] for k in ("id","hospital","district","state","stakeholder","survey_mode","language","consent","programme_codes","other_programme","created_at","answers_json")])
+    content=io.BytesIO(output.getvalue().encode("utf-8-sig"))
+    return StreamingResponse(content, media_type="text/csv; charset=utf-8", headers={"Content-Disposition":"attachment; filename=diabetes_survey_responses.csv"})
+
+@app.delete("/api/admin/response/{rid}")
+def delete_response(rid:int,_:str=Depends(admin)):
+    with connect() as c:
+        cur=execute(c, "DELETE FROM responses WHERE id=?", (rid,))
+        if not cur.rowcount:
+            raise HTTPException(404, "Response not found or already deleted.")
+    return {"ok":True,"message":"Response deleted."}
+
+@app.delete("/api/admin/responses")
+def delete_all_responses(_ :str=Depends(admin)):
+    with connect() as c:
+        cur=execute(c, "DELETE FROM responses")
+        deleted=cur.rowcount
+    return {"ok":True,"deleted":deleted,"message":f"Deleted {deleted} submitted response(s)."}
 
 @app.get("/api/admin/hospital/{hid}/qr")
 def qr(hid:int,_:str=Depends(admin)):
