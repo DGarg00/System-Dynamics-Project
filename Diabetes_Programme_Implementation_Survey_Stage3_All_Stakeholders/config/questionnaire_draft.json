@@ -1,0 +1,3069 @@
+{
+  "questionnaire_version": "0.2-draft-review",
+  "language_codes": [
+    "en",
+    "hi"
+  ],
+  "stakeholder_categories": [
+    "hospital_administrator",
+    "doctor",
+    "nurse_cho",
+    "asha_anm",
+    "pharmacist",
+    "laboratory_staff",
+    "patient"
+  ],
+  "stakeholder_labels": {
+    "hospital_administrator": {
+      "en": "Hospital administrator",
+      "hi": "अस्पताल प्रशासक"
+    },
+    "doctor": {
+      "en": "Doctor / Medical officer",
+      "hi": "डॉक्टर / चिकित्सा अधिकारी"
+    },
+    "nurse_cho": {
+      "en": "Nurse / Community Health Officer (CHO)",
+      "hi": "नर्स / सामुदायिक स्वास्थ्य अधिकारी (CHO)"
+    },
+    "asha_anm": {
+      "en": "ASHA / ANM worker",
+      "hi": "आशा / एएनएम कार्यकर्ता"
+    },
+    "pharmacist": {
+      "en": "Pharmacist / medicine store staff",
+      "hi": "फार्मासिस्ट / दवा भंडार कर्मचारी"
+    },
+    "laboratory_staff": {
+      "en": "Laboratory staff",
+      "hi": "प्रयोगशाला कर्मचारी"
+    },
+    "patient": {
+      "en": "Patient / person receiving diabetes care",
+      "hi": "मरीज / मधुमेह देखभाल प्राप्त करने वाला व्यक्ति"
+    }
+  },
+  "sections": [
+    {
+      "code": "COMMON_FACILITY_SERVICES",
+      "title": {
+        "en": "Common service availability and workflow",
+        "hi": "सामान्य सेवा उपलब्धता और कार्यप्रणाली"
+      },
+      "applies_to": [
+        "hospital_administrator",
+        "doctor",
+        "nurse_cho",
+        "asha_anm",
+        "pharmacist",
+        "laboratory_staff",
+        "patient"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "DM_SCREENING_AVAILABLE",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is diabetes screening available at this facility?",
+            "hi": "क्या इस स्वास्थ्य केंद्र में मधुमेह की जाँच उपलब्ध है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "SCREENING_LOCATION",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Where is screening usually conducted?",
+            "hi": "आमतौर पर जाँच कहाँ की जाती है?"
+          },
+          "options": [
+            {
+              "value": "facility",
+              "label": {
+                "en": "At this facility",
+                "hi": "इसी केंद्र पर"
+              }
+            },
+            {
+              "value": "community",
+              "label": {
+                "en": "During community outreach",
+                "hi": "समुदाय में पहुँच गतिविधियों के दौरान"
+              }
+            },
+            {
+              "value": "both",
+              "label": {
+                "en": "Both facility and community",
+                "hi": "केंद्र और समुदाय दोनों में"
+              }
+            },
+            {
+              "value": "not_available",
+              "label": {
+                "en": "Not available",
+                "hi": "उपलब्ध नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ],
+          "show_if": {
+            "question": "DM_SCREENING_AVAILABLE",
+            "equals": "yes"
+          }
+        },
+        {
+          "code": "GLUCOSE_TESTING_METHOD",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "Which blood glucose testing services are available?",
+            "hi": "रक्त शर्करा जाँच की कौन-सी सेवाएँ उपलब्ध हैं?"
+          },
+          "options": [
+            {
+              "value": "capillary",
+              "label": {
+                "en": "Capillary / glucometer testing",
+                "hi": "ग्लूकोमीटर से जाँच"
+              }
+            },
+            {
+              "value": "laboratory_fasting",
+              "label": {
+                "en": "Fasting blood glucose laboratory test",
+                "hi": "फास्टिंग ब्लड ग्लूकोज़ लैब जाँच"
+              }
+            },
+            {
+              "value": "postprandial",
+              "label": {
+                "en": "Post-meal blood glucose test",
+                "hi": "भोजन के बाद रक्त शर्करा जाँच"
+              }
+            },
+            {
+              "value": "hba1c",
+              "label": {
+                "en": "HbA1c testing",
+                "hi": "HbA1c जाँच"
+              }
+            },
+            {
+              "value": "referral",
+              "label": {
+                "en": "Available through referral",
+                "hi": "रेफरल के माध्यम से उपलब्ध"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "None of these",
+                "hi": "इनमें से कोई नहीं"
+              }
+            }
+          ],
+          "show_if": {
+            "question": "DM_SCREENING_AVAILABLE",
+            "equals": "yes"
+          }
+        },
+        {
+          "code": "DIABETES_SERVICE_DAYS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "On how many days per week are diabetes-related services generally available?",
+            "hi": "सामान्यतः सप्ताह में कितने दिन मधुमेह-संबंधी सेवाएँ उपलब्ध रहती हैं?"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "1 day",
+                "hi": "1 दिन"
+              }
+            },
+            {
+              "value": "2_3",
+              "label": {
+                "en": "2–3 days",
+                "hi": "2–3 दिन"
+              }
+            },
+            {
+              "value": "4_5",
+              "label": {
+                "en": "4–5 days",
+                "hi": "4–5 दिन"
+              }
+            },
+            {
+              "value": "6_7",
+              "label": {
+                "en": "6–7 days",
+                "hi": "6–7 दिन"
+              }
+            },
+            {
+              "value": "varies",
+              "label": {
+                "en": "Varies / irregular",
+                "hi": "बदलता रहता है / अनियमित"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "REFERRAL_PROCESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is there a defined referral process for patients needing higher-level diabetes care?",
+            "hi": "क्या उच्च स्तरीय मधुमेह देखभाल की आवश्यकता वाले मरीजों के लिए निर्धारित रेफरल प्रक्रिया है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "FOLLOWUP_SYSTEM",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is there a system to follow up with people diagnosed with diabetes?",
+            "hi": "क्या मधुमेह से पहचाने गए लोगों के फॉलो-अप की व्यवस्था है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "MEDICINE_AVAILABILITY",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are commonly prescribed diabetes medicines available when required?",
+            "hi": "क्या सामान्यतः लिखी जाने वाली मधुमेह की दवाएँ आवश्यकता पड़ने पर उपलब्ध रहती हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "SERVICE_BARRIER_COMMON",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "What are the main difficulties affecting diabetes services at this facility?",
+            "hi": "इस केंद्र पर मधुमेह सेवाओं को प्रभावित करने वाली मुख्य कठिनाइयाँ क्या हैं?"
+          },
+          "options": [
+            {
+              "value": "staff",
+              "label": {
+                "en": "Staff shortage",
+                "hi": "कर्मचारियों की कमी"
+              }
+            },
+            {
+              "value": "medicines",
+              "label": {
+                "en": "Medicine stock / supply",
+                "hi": "दवाओं का स्टॉक / आपूर्ति"
+              }
+            },
+            {
+              "value": "diagnostics",
+              "label": {
+                "en": "Diagnostic equipment or supplies",
+                "hi": "जाँच उपकरण या सामग्री"
+              }
+            },
+            {
+              "value": "space",
+              "label": {
+                "en": "Space / infrastructure",
+                "hi": "स्थान / बुनियादी ढाँचा"
+              }
+            },
+            {
+              "value": "training",
+              "label": {
+                "en": "Training / knowledge",
+                "hi": "प्रशिक्षण / जानकारी"
+              }
+            },
+            {
+              "value": "transport",
+              "label": {
+                "en": "Patient travel / transport",
+                "hi": "मरीज की यात्रा / परिवहन"
+              }
+            },
+            {
+              "value": "awareness",
+              "label": {
+                "en": "Awareness / health literacy",
+                "hi": "जागरूकता / स्वास्थ्य साक्षरता"
+              }
+            },
+            {
+              "value": "records",
+              "label": {
+                "en": "Records / digital reporting",
+                "hi": "रिकॉर्ड / डिजिटल रिपोर्टिंग"
+              }
+            },
+            {
+              "value": "funds",
+              "label": {
+                "en": "Funds / administrative delays",
+                "hi": "धन / प्रशासनिक देरी"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other",
+                "hi": "अन्य"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "No major difficulty",
+                "hi": "कोई बड़ी कठिनाई नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "SERVICE_BARRIER_DETAILS",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "Please describe any other non-identifying implementation difficulty.",
+            "hi": "कृपया क्रियान्वयन से जुड़ी अन्य कठिनाई बताएँ। पहचान बताने वाली जानकारी न लिखें।"
+          }
+        }
+      ]
+    },
+    {
+      "code": "ADMINISTRATION",
+      "title": {
+        "en": "Facility management and programme implementation",
+        "hi": "स्वास्थ्य केंद्र प्रबंधन और कार्यक्रम क्रियान्वयन"
+      },
+      "applies_to": [
+        "hospital_administrator"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "ADMIN_PROGRAMME_AWARENESS",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "Are you familiar with the diabetes / NCD service objectives and operational expectations relevant to this facility?",
+            "hi": "क्या आप इस स्वास्थ्य केंद्र से संबंधित मधुमेह / NCD सेवा उद्देश्यों और कार्य-संबंधी अपेक्षाओं से परिचित हैं?"
+          },
+          "options": [
+            {
+              "value": "fully",
+              "label": {
+                "en": "Yes, clearly",
+                "hi": "हाँ, स्पष्ट रूप से"
+              }
+            },
+            {
+              "value": "partly",
+              "label": {
+                "en": "Partly",
+                "hi": "कुछ हद तक"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_NODAL_PERSON",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is a staff member formally assigned to coordinate diabetes / NCD programme activities?",
+            "hi": "क्या मधुमेह / NCD कार्यक्रम गतिविधियों के समन्वय के लिए किसी कर्मचारी को औपचारिक जिम्मेदारी दी गई है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_TRAINING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Have relevant staff received training for diabetes / NCD services in the last 12 months?",
+            "hi": "क्या संबंधित कर्मचारियों को पिछले 12 महीनों में मधुमेह / NCD सेवाओं का प्रशिक्षण मिला है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_REPORTING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are diabetes-related service data reported through the required programme reporting channels?",
+            "hi": "क्या मधुमेह-संबंधी सेवा डेटा निर्धारित कार्यक्रम रिपोर्टिंग माध्यमों से भेजा जाता है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_REVIEW",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "How often are diabetes programme activities reviewed by facility management?",
+            "hi": "स्वास्थ्य केंद्र प्रबंधन मधुमेह कार्यक्रम गतिविधियों की समीक्षा कितनी बार करता है?"
+          },
+          "options": [
+            {
+              "value": "monthly",
+              "label": {
+                "en": "Monthly",
+                "hi": "मासिक"
+              }
+            },
+            {
+              "value": "quarterly",
+              "label": {
+                "en": "Quarterly",
+                "hi": "त्रैमासिक"
+              }
+            },
+            {
+              "value": "half_yearly",
+              "label": {
+                "en": "Half-yearly",
+                "hi": "छमाही"
+              }
+            },
+            {
+              "value": "annually",
+              "label": {
+                "en": "Annually",
+                "hi": "वार्षिक"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_RESOURCES",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are budget, staff, equipment and supplies adequate to deliver the expected services?",
+            "hi": "क्या अपेक्षित सेवाएँ देने के लिए बजट, कर्मचारी, उपकरण और सामग्री पर्याप्त हैं?"
+          },
+          "options": [
+            {
+              "value": "all_adequate",
+              "label": {
+                "en": "All or nearly all adequate",
+                "hi": "सभी या लगभग सभी पर्याप्त"
+              }
+            },
+            {
+              "value": "some_gaps",
+              "label": {
+                "en": "Some important gaps",
+                "hi": "कुछ महत्वपूर्ण कमियाँ"
+              }
+            },
+            {
+              "value": "major_gaps",
+              "label": {
+                "en": "Major gaps",
+                "hi": "बड़ी कमियाँ"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_COORDINATION",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "How would you rate coordination with district/state programme authorities?",
+            "hi": "जिला / राज्य कार्यक्रम अधिकारियों के साथ समन्वय कैसा है?"
+          },
+          "options": [
+            {
+              "value": "very_good",
+              "label": {
+                "en": "Very good",
+                "hi": "बहुत अच्छा"
+              }
+            },
+            {
+              "value": "good",
+              "label": {
+                "en": "Good",
+                "hi": "अच्छा"
+              }
+            },
+            {
+              "value": "average",
+              "label": {
+                "en": "Average",
+                "hi": "औसत"
+              }
+            },
+            {
+              "value": "poor",
+              "label": {
+                "en": "Poor",
+                "hi": "कमज़ोर"
+              }
+            },
+            {
+              "value": "no_contact",
+              "label": {
+                "en": "No regular coordination",
+                "hi": "नियमित समन्वय नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_DATA_USE",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are facility data used to identify service gaps and plan improvements?",
+            "hi": "क्या स्वास्थ्य केंद्र के डेटा का उपयोग सेवा कमियों की पहचान और सुधार की योजना बनाने में किया जाता है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ADMIN_IMPROVEMENT",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What one change would most improve diabetes programme implementation at this facility?",
+            "hi": "इस केंद्र पर मधुमेह कार्यक्रम के क्रियान्वयन में सुधार के लिए सबसे महत्वपूर्ण एक बदलाव क्या होगा?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "CLINICAL_CARE",
+      "title": {
+        "en": "Clinical assessment, treatment and continuity of care",
+        "hi": "नैदानिक मूल्यांकन, उपचार और निरंतर देखभाल"
+      },
+      "applies_to": [
+        "doctor"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "DOC_GUIDELINE_USE",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "Do you use written national or state guidelines / protocols for diabetes screening and management?",
+            "hi": "क्या आप मधुमेह की जाँच और प्रबंधन के लिए लिखित राष्ट्रीय या राज्य दिशानिर्देश / प्रोटोकॉल का उपयोग करते हैं?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_DIAGNOSIS_CONFIRM",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "When a screening result is high, is confirmatory testing arranged according to applicable protocol?",
+            "hi": "स्क्रीनिंग परिणाम अधिक होने पर क्या लागू प्रोटोकॉल के अनुसार पुष्टि जाँच की जाती है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_RISK_ASSESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are patients assessed for complications and associated risk factors as part of routine care?",
+            "hi": "क्या नियमित देखभाल में मरीजों की जटिलताओं और संबंधित जोखिम कारकों का मूल्यांकन किया जाता है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_TREATMENT_PLAN",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is an individualised treatment and follow-up plan documented for patients?",
+            "hi": "क्या मरीजों के लिए व्यक्तिगत उपचार और फॉलो-अप योजना दर्ज की जाती है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_REFERRAL_COMPLETION",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you receive feedback after referring a patient to a higher-level facility?",
+            "hi": "उच्च स्तरीय केंद्र में मरीज भेजने के बाद क्या आपको वहाँ से जानकारी / फीडबैक मिलता है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_MEDICINE_GAP",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "How often do medicine availability issues affect your treatment decisions?",
+            "hi": "दवाओं की अनुपलब्धता आपकी उपचार संबंधी निर्णय प्रक्रिया को कितनी बार प्रभावित करती है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_GUIDELINE_TRAINING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Would additional training or clinical decision support be useful?",
+            "hi": "क्या अतिरिक्त प्रशिक्षण या नैदानिक निर्णय सहायता उपयोगी होगी?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "DOC_CLINICAL_BARRIER",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What are the most important clinical or system-level barriers to good diabetes care?",
+            "hi": "अच्छी मधुमेह देखभाल में सबसे महत्वपूर्ण नैदानिक या व्यवस्था-संबंधी बाधाएँ क्या हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "NURSING_CHO",
+      "title": {
+        "en": "Screening workflow, counselling and follow-up",
+        "hi": "जाँच प्रक्रिया, परामर्श और फॉलो-अप"
+      },
+      "applies_to": [
+        "nurse_cho"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "NURSE_SCREENING_ROLE",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "Are you involved in diabetes screening or risk assessment?",
+            "hi": "क्या आप मधुमेह की जाँच या जोखिम मूल्यांकन में शामिल हैं?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_SCREENING_TOOL",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you have the required forms, risk-assessment tools and equipment for screening?",
+            "hi": "क्या जाँच के लिए आवश्यक फॉर्म, जोखिम मूल्यांकन उपकरण और सामग्री उपलब्ध हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_COUNSELLING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you provide counselling on diet, physical activity, tobacco avoidance and treatment adherence?",
+            "hi": "क्या आप आहार, शारीरिक गतिविधि, तंबाकू से बचाव और उपचार पालन पर परामर्श देते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_RECORDS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are screening and follow-up details recorded in the required registers or digital system?",
+            "hi": "क्या जाँच और फॉलो-अप का विवरण निर्धारित रजिस्टर या डिजिटल प्रणाली में दर्ज किया जाता है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_MISSED_FOLLOWUP",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is there a process to identify patients who miss scheduled follow-up visits?",
+            "hi": "क्या निर्धारित फॉलो-अप पर न आने वाले मरीजों की पहचान करने की प्रक्रिया है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_WORKLOAD",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Does your workload allow enough time for diabetes-related activities?",
+            "hi": "क्या आपके कार्यभार में मधुमेह-संबंधी गतिविधियों के लिए पर्याप्त समय मिल पाता है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "partly",
+              "label": {
+                "en": "Partly",
+                "hi": "कुछ हद तक"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_TRAINING_NEED",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "Which areas would benefit most from additional training?",
+            "hi": "किन क्षेत्रों में अतिरिक्त प्रशिक्षण सबसे अधिक उपयोगी होगा?"
+          },
+          "options": [
+            {
+              "value": "screening",
+              "label": {
+                "en": "Screening and risk assessment",
+                "hi": "जाँच और जोखिम मूल्यांकन"
+              }
+            },
+            {
+              "value": "counselling",
+              "label": {
+                "en": "Counselling",
+                "hi": "परामर्श"
+              }
+            },
+            {
+              "value": "records",
+              "label": {
+                "en": "Records and reporting",
+                "hi": "रिकॉर्ड और रिपोर्टिंग"
+              }
+            },
+            {
+              "value": "complications",
+              "label": {
+                "en": "Complication recognition",
+                "hi": "जटिलताओं की पहचान"
+              }
+            },
+            {
+              "value": "referral",
+              "label": {
+                "en": "Referral and follow-up",
+                "hi": "रेफरल और फॉलो-अप"
+              }
+            },
+            {
+              "value": "digital",
+              "label": {
+                "en": "Digital tools",
+                "hi": "डिजिटल उपकरण"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "No additional training needed",
+                "hi": "अतिरिक्त प्रशिक्षण की आवश्यकता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "NURSE_SUPPORT",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What support would help you deliver these services more consistently?",
+            "hi": "इन सेवाओं को नियमित रूप से देने के लिए किस सहायता की आवश्यकता होगी?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "COMMUNITY_WORK",
+      "title": {
+        "en": "Community outreach and linkage to facility care",
+        "hi": "समुदाय तक पहुँच और स्वास्थ्य केंद्र से जोड़ना"
+      },
+      "applies_to": [
+        "asha_anm"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "ASHA_DIABETES_ACTIVITY",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "Do you undertake diabetes / NCD-related community activities as part of your work?",
+            "hi": "क्या आप अपने कार्य के हिस्से के रूप में मधुमेह / NCD से संबंधित सामुदायिक गतिविधियाँ करती/करते हैं?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_AWARENESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you provide information about diabetes risk, prevention and available services?",
+            "hi": "क्या आप मधुमेह के जोखिम, बचाव और उपलब्ध सेवाओं की जानकारी देती/देते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_REFERRAL",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you refer people with suspected diabetes or high-risk results to a health facility?",
+            "hi": "क्या आप संदिग्ध मधुमेह या अधिक जोखिम वाले परिणाम वाले लोगों को स्वास्थ्य केंद्र भेजती/भेजते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_FOLLOWUP",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you help remind or support diagnosed patients to attend follow-up visits?",
+            "hi": "क्या आप पहचाने गए मरीजों को फॉलो-अप के लिए याद दिलाने या सहायता करने में मदद करती/करते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_TRACKING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are you provided with a register, list or digital tool to track referrals and follow-up?",
+            "hi": "क्या रेफरल और फॉलो-अप दर्ज करने के लिए रजिस्टर, सूची या डिजिटल उपकरण दिया गया है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_FEEDBACK",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do facility staff inform you whether referred people reached the facility or received care?",
+            "hi": "क्या स्वास्थ्य केंद्र के कर्मचारी आपको बताते हैं कि भेजे गए लोग केंद्र पहुँचे या उन्हें देखभाल मिली?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_COMMUNITY_BARRIER",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "What makes it difficult for people in your area to access diabetes services?",
+            "hi": "आपके क्षेत्र के लोगों को मधुमेह सेवाएँ लेने में कौन-सी कठिनाइयाँ आती हैं?"
+          },
+          "options": [
+            {
+              "value": "distance",
+              "label": {
+                "en": "Distance / transport",
+                "hi": "दूरी / परिवहन"
+              }
+            },
+            {
+              "value": "cost",
+              "label": {
+                "en": "Indirect costs / lost wages",
+                "hi": "अप्रत्यक्ष खर्च / मजदूरी का नुकसान"
+              }
+            },
+            {
+              "value": "awareness",
+              "label": {
+                "en": "Limited awareness",
+                "hi": "कम जागरूकता"
+              }
+            },
+            {
+              "value": "stigma",
+              "label": {
+                "en": "Fear or stigma",
+                "hi": "डर या सामाजिक संकोच"
+              }
+            },
+            {
+              "value": "time",
+              "label": {
+                "en": "Work or household responsibilities",
+                "hi": "काम या घरेलू जिम्मेदारियाँ"
+              }
+            },
+            {
+              "value": "service",
+              "label": {
+                "en": "Service unavailable / inconvenient timing",
+                "hi": "सेवा उपलब्ध नहीं / असुविधाजनक समय"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other",
+                "hi": "अन्य"
+              }
+            }
+          ]
+        },
+        {
+          "code": "ASHA_SUPPORT_NEED",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What support, training or materials would help your community work?",
+            "hi": "समुदाय में काम के लिए कौन-सी सहायता, प्रशिक्षण या सामग्री उपयोगी होगी?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PHARMACY",
+      "title": {
+        "en": "Medicine supply, dispensing and stock management",
+        "hi": "दवा आपूर्ति, वितरण और स्टॉक प्रबंधन"
+      },
+      "applies_to": [
+        "pharmacist"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "PHARMACY_DIABETES_MEDICINES",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "Are commonly prescribed oral diabetes medicines stocked at this facility?",
+            "hi": "क्या इस केंद्र पर सामान्यतः लिखी जाने वाली मधुमेह की मौखिक दवाओं का स्टॉक रहता है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_INSULIN",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "If insulin is part of the facility service, is it available with the required storage arrangements?",
+            "hi": "यदि केंद्र पर इंसुलिन सेवा उपलब्ध है, तो क्या आवश्यक भंडारण व्यवस्था के साथ इंसुलिन उपलब्ध है?"
+          },
+          "options": [
+            {
+              "value": "available",
+              "label": {
+                "en": "Available with storage",
+                "hi": "भंडारण व्यवस्था के साथ उपलब्ध"
+              }
+            },
+            {
+              "value": "not_available",
+              "label": {
+                "en": "Not available",
+                "hi": "उपलब्ध नहीं"
+              }
+            },
+            {
+              "value": "not_applicable",
+              "label": {
+                "en": "Not applicable at this facility",
+                "hi": "इस केंद्र पर लागू नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_STOCKOUT_FREQ",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "How often have diabetes medicines been out of stock in the last three months?",
+            "hi": "पिछले तीन महीनों में मधुमेह की दवाओं का स्टॉक कितनी बार समाप्त हुआ?"
+          },
+          "options": [
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "once",
+              "label": {
+                "en": "Once",
+                "hi": "एक बार"
+              }
+            },
+            {
+              "value": "2_3",
+              "label": {
+                "en": "2–3 times",
+                "hi": "2–3 बार"
+              }
+            },
+            {
+              "value": "more",
+              "label": {
+                "en": "More than 3 times",
+                "hi": "3 से अधिक बार"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_STOCK_RECORD",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are stock levels and expiry dates routinely recorded and monitored?",
+            "hi": "क्या स्टॉक स्तर और समाप्ति तिथि नियमित रूप से दर्ज और निगरानी की जाती है?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_REORDER",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is there a defined process to reorder medicines before stock runs out?",
+            "hi": "क्या दवाओं का स्टॉक समाप्त होने से पहले पुनः मांगने की निर्धारित प्रक्रिया है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_SUBSTITUTION",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "When a prescribed medicine is unavailable, is an approved alternative or referral process followed?",
+            "hi": "लिखी गई दवा उपलब्ध न होने पर क्या स्वीकृत विकल्प या रेफरल प्रक्रिया अपनाई जाती है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_ADHERENCE_COUNSELLING",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Do you counsel patients on correct medicine use and safe storage where relevant?",
+            "hi": "क्या आप मरीजों को दवाओं के सही उपयोग और जहाँ आवश्यक हो सुरक्षित भंडारण के बारे में बताते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_SUPPLY_BARRIER",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "What are the main causes of medicine supply interruptions?",
+            "hi": "दवा आपूर्ति में रुकावट के मुख्य कारण क्या हैं?"
+          },
+          "options": [
+            {
+              "value": "procurement",
+              "label": {
+                "en": "Procurement delays",
+                "hi": "खरीद में देरी"
+              }
+            },
+            {
+              "value": "distribution",
+              "label": {
+                "en": "Distribution / transport delays",
+                "hi": "वितरण / परिवहन में देरी"
+              }
+            },
+            {
+              "value": "demand",
+              "label": {
+                "en": "Unexpected demand",
+                "hi": "अचानक बढ़ी मांग"
+              }
+            },
+            {
+              "value": "budget",
+              "label": {
+                "en": "Budget constraints",
+                "hi": "बजट की कमी"
+              }
+            },
+            {
+              "value": "records",
+              "label": {
+                "en": "Stock estimation / records",
+                "hi": "स्टॉक अनुमान / रिकॉर्ड"
+              }
+            },
+            {
+              "value": "supplier",
+              "label": {
+                "en": "Supplier issues",
+                "hi": "आपूर्तिकर्ता की समस्या"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other",
+                "hi": "अन्य"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "No interruptions",
+                "hi": "कोई रुकावट नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PHARMACY_IMPROVEMENT",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What would improve reliable access to diabetes medicines?",
+            "hi": "मधुमेह की दवाओं की नियमित उपलब्धता बेहतर करने के लिए क्या किया जा सकता है?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "LABORATORY",
+      "title": {
+        "en": "Diagnostic testing capacity and quality",
+        "hi": "नैदानिक जाँच क्षमता और गुणवत्ता"
+      },
+      "applies_to": [
+        "laboratory_staff"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "LAB_GLUCOSE_TESTS",
+          "type": "multi_choice",
+          "required": true,
+          "text": {
+            "en": "Which diabetes-related tests are performed at this facility?",
+            "hi": "इस केंद्र पर मधुमेह से संबंधित कौन-सी जाँचें की जाती हैं?"
+          },
+          "options": [
+            {
+              "value": "random",
+              "label": {
+                "en": "Random blood glucose",
+                "hi": "रैंडम ब्लड ग्लूकोज़"
+              }
+            },
+            {
+              "value": "fasting",
+              "label": {
+                "en": "Fasting blood glucose",
+                "hi": "फास्टिंग ब्लड ग्लूकोज़"
+              }
+            },
+            {
+              "value": "postprandial",
+              "label": {
+                "en": "Post-prandial blood glucose",
+                "hi": "भोजन के बाद रक्त शर्करा"
+              }
+            },
+            {
+              "value": "hba1c",
+              "label": {
+                "en": "HbA1c",
+                "hi": "HbA1c"
+              }
+            },
+            {
+              "value": "urine",
+              "label": {
+                "en": "Urine tests relevant to diabetes care",
+                "hi": "मधुमेह देखभाल से संबंधित मूत्र जाँच"
+              }
+            },
+            {
+              "value": "referred",
+              "label": {
+                "en": "Tests arranged through referral",
+                "hi": "रेफरल से जाँच"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "No diabetes-related tests",
+                "hi": "मधुमेह-संबंधी जाँच नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_EQUIPMENT",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Is the required equipment functional and available when tests are scheduled?",
+            "hi": "क्या आवश्यक उपकरण काम करने की स्थिति में हैं और निर्धारित जाँच के समय उपलब्ध रहते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_REAGENTS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are reagents, strips and other consumables available without frequent interruption?",
+            "hi": "क्या रिएजेंट, स्ट्रिप और अन्य उपभोग्य सामग्री बिना बार-बार रुकावट के उपलब्ध रहती हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_QUALITY_CONTROL",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are internal quality-control procedures followed for relevant tests?",
+            "hi": "क्या संबंधित जाँचों के लिए आंतरिक गुणवत्ता नियंत्रण प्रक्रिया अपनाई जाती है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_TURNAROUND",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are test results generally available within the expected time?",
+            "hi": "क्या जाँच के परिणाम सामान्यतः अपेक्षित समय में उपलब्ध हो जाते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_RECORDS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are test results recorded and communicated to the treating team through the usual process?",
+            "hi": "क्या जाँच परिणाम सामान्य प्रक्रिया के अनुसार दर्ज करके उपचार टीम तक पहुँचाए जाते हैं?"
+          },
+          "options": [
+            {
+              "value": "always",
+              "label": {
+                "en": "Always / almost always",
+                "hi": "हमेशा / लगभग हमेशा"
+              }
+            },
+            {
+              "value": "often",
+              "label": {
+                "en": "Often",
+                "hi": "अक्सर"
+              }
+            },
+            {
+              "value": "sometimes",
+              "label": {
+                "en": "Sometimes",
+                "hi": "कभी-कभी"
+              }
+            },
+            {
+              "value": "rarely",
+              "label": {
+                "en": "Rarely",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "never",
+              "label": {
+                "en": "Never",
+                "hi": "कभी नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_OUTSOURCE",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "If a test is unavailable onsite, is there a referral or external testing arrangement?",
+            "hi": "यदि कोई जाँच केंद्र पर उपलब्ध नहीं है, तो क्या रेफरल या बाहरी जाँच की व्यवस्था है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "LAB_BARRIER",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What are the main constraints affecting diabetes testing services?",
+            "hi": "मधुमेह जाँच सेवाओं को प्रभावित करने वाली मुख्य बाधाएँ क्या हैं?"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PATIENT_EXPERIENCE",
+      "title": {
+        "en": "Access to care and patient experience",
+        "hi": "देखभाल तक पहुँच और मरीज का अनुभव"
+      },
+      "applies_to": [
+        "patient"
+      ],
+      "programme_scope": "common",
+      "questions": [
+        {
+          "code": "PATIENT_VISIT_REASON",
+          "type": "single_choice",
+          "required": true,
+          "text": {
+            "en": "What was the main reason for your visit today?",
+            "hi": "आज स्वास्थ्य केंद्र आने का मुख्य कारण क्या है?"
+          },
+          "options": [
+            {
+              "value": "routine_followup",
+              "label": {
+                "en": "Routine diabetes follow-up",
+                "hi": "मधुमेह का नियमित फॉलो-अप"
+              }
+            },
+            {
+              "value": "new_symptoms",
+              "label": {
+                "en": "New symptoms / health concern",
+                "hi": "नए लक्षण / स्वास्थ्य समस्या"
+              }
+            },
+            {
+              "value": "testing",
+              "label": {
+                "en": "Diabetes test / screening",
+                "hi": "मधुमेह जाँच / स्क्रीनिंग"
+              }
+            },
+            {
+              "value": "medicine",
+              "label": {
+                "en": "To obtain medicines",
+                "hi": "दवाएँ लेने के लिए"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other health service",
+                "hi": "अन्य स्वास्थ्य सेवा"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_WAIT",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "How would you rate the time you waited to receive care today?",
+            "hi": "आज देखभाल मिलने के लिए प्रतीक्षा समय कैसा रहा?"
+          },
+          "options": [
+            {
+              "value": "very_short",
+              "label": {
+                "en": "Very short",
+                "hi": "बहुत कम"
+              }
+            },
+            {
+              "value": "reasonable",
+              "label": {
+                "en": "Reasonable",
+                "hi": "उचित"
+              }
+            },
+            {
+              "value": "long",
+              "label": {
+                "en": "Long",
+                "hi": "लंबा"
+              }
+            },
+            {
+              "value": "very_long",
+              "label": {
+                "en": "Very long",
+                "hi": "बहुत लंबा"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_TEST_ACCESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Were the tests recommended to you available or arranged through referral?",
+            "hi": "क्या आपके लिए सुझाई गई जाँच उपलब्ध थी या रेफरल के माध्यम से व्यवस्था हुई?"
+          },
+          "options": [
+            {
+              "value": "all",
+              "label": {
+                "en": "All recommended tests",
+                "hi": "सभी सुझाई गई जाँचें"
+              }
+            },
+            {
+              "value": "some",
+              "label": {
+                "en": "Some tests",
+                "hi": "कुछ जाँचें"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "No tests available / arranged",
+                "hi": "कोई जाँच उपलब्ध / व्यवस्थित नहीं हुई"
+              }
+            },
+            {
+              "value": "not_recommended",
+              "label": {
+                "en": "No tests recommended today",
+                "hi": "आज कोई जाँच नहीं सुझाई गई"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_MEDICINE_ACCESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Were you able to obtain the diabetes medicines prescribed or advised to you?",
+            "hi": "क्या आप लिखी या बताई गई मधुमेह की दवाएँ प्राप्त कर पाए?"
+          },
+          "options": [
+            {
+              "value": "all",
+              "label": {
+                "en": "All medicines",
+                "hi": "सभी दवाएँ"
+              }
+            },
+            {
+              "value": "some",
+              "label": {
+                "en": "Some medicines",
+                "hi": "कुछ दवाएँ"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en": "None",
+                "hi": "कोई नहीं"
+              }
+            },
+            {
+              "value": "not_prescribed",
+              "label": {
+                "en": "No medicines prescribed today",
+                "hi": "आज दवा नहीं लिखी गई"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_COST_BARRIER",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Did travel, medicine, test or other costs make it difficult to obtain care?",
+            "hi": "क्या यात्रा, दवा, जाँच या अन्य खर्चों के कारण देखभाल लेना कठिन हुआ?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_EXPLANATION",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Were your condition, medicines and follow-up instructions explained in a way you could understand?",
+            "hi": "क्या आपकी स्थिति, दवाओं और फॉलो-अप के निर्देश आपको समझ आने वाली भाषा में बताए गए?"
+          },
+          "options": [
+            {
+              "value": "clearly",
+              "label": {
+                "en": "Yes, clearly",
+                "hi": "हाँ, स्पष्ट रूप से"
+              }
+            },
+            {
+              "value": "partly",
+              "label": {
+                "en": "Partly",
+                "hi": "कुछ हद तक"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_applicable",
+              "label": {
+                "en": "Not applicable today",
+                "hi": "आज लागू नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_FOLLOWUP",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Were you told when and where to return for your next visit or follow-up?",
+            "hi": "क्या आपको बताया गया कि अगली मुलाकात या फॉलो-अप के लिए कब और कहाँ आना है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_PROGRAMME_AWARENESS",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Were you informed that any government programme or scheme supports the diabetes service you received?",
+            "hi": "क्या आपको बताया गया कि आपको मिली मधुमेह सेवा में कोई सरकारी कार्यक्रम या योजना सहायता करती है?"
+          },
+          "options": [
+            {
+              "value": "yes_named",
+              "label": {
+                "en": "Yes, and the programme was named",
+                "hi": "हाँ, और कार्यक्रम का नाम बताया गया"
+              }
+            },
+            {
+              "value": "yes_not_named",
+              "label": {
+                "en": "Yes, but the name was not clear",
+                "hi": "हाँ, लेकिन नाम स्पष्ट नहीं था"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "dont_know",
+              "label": {
+                "en": "Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PATIENT_SUGGESTION",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "What could make diabetes care easier or better for you? Do not include your name or medical record details.",
+            "hi": "मधुमेह देखभाल को आपके लिए आसान या बेहतर बनाने के लिए क्या किया जा सकता है? अपना नाम या मेडिकल रिकॉर्ड विवरण न लिखें।"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PROGRAMME_SPECIFIC",
+      "title": {
+        "en": "Programme-specific implementation observations",
+        "hi": "कार्यक्रम-विशिष्ट क्रियान्वयन संबंधी जानकारी"
+      },
+      "applies_to": [
+        "hospital_administrator",
+        "doctor",
+        "nurse_cho",
+        "asha_anm",
+        "pharmacist",
+        "laboratory_staff",
+        "patient"
+      ],
+      "programme_scope": "selected_programmes",
+      "questions": [
+        {
+          "code": "PROGRAMME_SERVICE_ATTRIBUTION",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "Briefly indicate which selected programme(s) you associate with the service(s) discussed above. If you are unsure, write “not sure”.",
+            "hi": "ऊपर बताई गई सेवा/सेवाओं को आप चुने गए किन कार्यक्रमों से संबंधित मानते हैं? यदि निश्चित नहीं हैं, तो “पता नहीं” लिखें।"
+          }
+        },
+        {
+          "code": "PROGRAMME_PROVISION_KNOWN",
+          "type": "single_choice",
+          "required": false,
+          "text": {
+            "en": "Are you aware of any specific service, benefit or responsibility under the selected programme(s) that is not currently available in practice?",
+            "hi": "क्या चुने गए कार्यक्रमों के अंतर्गत किसी ऐसी सेवा, लाभ या जिम्मेदारी की जानकारी है जो व्यवहार में अभी उपलब्ध नहीं है?"
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ"
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं"
+              }
+            },
+            {
+              "value": "not_sure",
+              "label": {
+                "en": "Not sure / Don’t know",
+                "hi": "पता नहीं"
+              }
+            }
+          ]
+        },
+        {
+          "code": "PROGRAMME_GAP_DESCRIPTION",
+          "type": "long_text",
+          "required": false,
+          "text": {
+            "en": "If yes, briefly describe the difference between the stated provision and what happens in practice. Avoid personal identifiers.",
+            "hi": "यदि हाँ, तो लिखित प्रावधान और व्यवहार में होने वाली स्थिति के अंतर का संक्षिप्त वर्णन करें। व्यक्तिगत पहचान न लिखें।"
+          },
+          "show_if": {
+            "question": "PROGRAMME_PROVISION_KNOWN",
+            "equals": "yes"
+          }
+        },
+        {
+          "code": "PROGRAMME_EVIDENCE_SOURCE",
+          "type": "multi_choice",
+          "required": false,
+          "text": {
+            "en": "What is the basis for your understanding of the programme provision?",
+            "hi": "कार्यक्रम के प्रावधान के बारे में आपकी जानकारी का आधार क्या है?"
+          },
+          "options": [
+            {
+              "value": "official_order",
+              "label": {
+                "en": "Official guideline / government order",
+                "hi": "आधिकारिक दिशानिर्देश / सरकारी आदेश"
+              }
+            },
+            {
+              "value": "training",
+              "label": {
+                "en": "Training / orientation",
+                "hi": "प्रशिक्षण / परिचय"
+              }
+            },
+            {
+              "value": "supervisor",
+              "label": {
+                "en": "Supervisor / programme manager",
+                "hi": "पर्यवेक्षक / कार्यक्रम प्रबंधक"
+              }
+            },
+            {
+              "value": "work_experience",
+              "label": {
+                "en": "Work experience",
+                "hi": "कार्य अनुभव"
+              }
+            },
+            {
+              "value": "colleague",
+              "label": {
+                "en": "Colleague",
+                "hi": "सहकर्मी"
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "en": "Other / not sure",
+                "hi": "अन्य / पता नहीं"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "research_note": "Comprehensive draft for joint stakeholder review. Not validated. Questions are intended for research instrument development and application testing only. Confirm programme-specific provisions against official documents; pilot, translate-review, obtain ethics approval and facility permissions before collecting real participant data."
+}
