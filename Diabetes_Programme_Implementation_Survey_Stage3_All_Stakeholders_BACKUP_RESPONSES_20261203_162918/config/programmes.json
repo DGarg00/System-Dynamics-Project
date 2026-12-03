@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "states": [
+    {
+      "code": "IN-UP",
+      "name": "Uttar Pradesh",
+      "country": "India",
+      "status": "active"
+    },
+    {
+      "code": "IN-AP",
+      "name": "Andhra Pradesh",
+      "country": "India",
+      "status": "planned"
+    }
+  ],
+  "programmes": [
+    {
+      "code": "NATIONAL-NP-NCD",
+      "name": "National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)",
+      "level": "national",
+      "state_code": null,
+      "status": "active",
+      "description": "National programme framework relevant to diabetes and other non-communicable diseases."
+    },
+    {
+      "code": "UP-TO-BE-CONFIRMED",
+      "name": "Uttar Pradesh state programme / scheme (name to be confirmed)",
+      "level": "state",
+      "state_code": "IN-UP",
+      "status": "research_pending",
+      "description": "Placeholder only. Replace after the researcher verifies the exact scheme, order and eligibility."
+    }
+  ]
+}
